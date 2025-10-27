@@ -1,21 +1,41 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+
 function Navbar() {
+  const navigate = useNavigate();
+
+  const handleDashboardClick = async (e) => {
+    e.preventDefault();
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      navigate("/login");
+      return;
+    }
+
+    try {
+      // Verify token with backend
+      await axios.get("http://localhost:3002/verifyToken", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      // If valid, redirect to dashboard project
+      window.location.href = "http://localhost:5173/";
+    } catch {
+      // Invalid or expired token
+      navigate("/login");
+    }
+  };
+
   return (
-    <nav
-      class="navbar navbar-expand-lg border-bottom"
-      style={{ backgroundColor: "#FFF" }}
-    >
-      <div class="container p-2">
-        <a class="navbar-brand" href="#">
-          <img
-            src="media/images/logo.svg"
-            style={{ width: "25%" }}
-            alt="Logo"
-          />
+    <nav className="navbar navbar-expand-lg border-bottom" style={{ backgroundColor: "#FFF" }}>
+      <div className="container p-2">
+        <a className="navbar-brand" href="#">
+          <img src="media/images/logo.svg" style={{ width: "25%" }} alt="Logo" />
         </a>
+
         <button
-          class="navbar-toggler"
+          className="navbar-toggler"
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarSupportedContent"
@@ -23,35 +43,47 @@ function Navbar() {
           aria-expanded="false"
           aria-label="Toggle navigation"
         >
-          <span class="navbar-toggler-icon"></span>
+          <span className="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <form class="d-flex" role="search">
-            <ul class="navbar-nav mb-lg-0">
-              <li class="nav-item">
-                <Link class="nav-link active" aria-current="page" to='http://localhost:5173/'>
-                  Dashboard
+
+        <div className="collapse navbar-collapse" id="navbarSupportedContent">
+          <form className="d-flex" role="search">
+            <ul className="navbar-nav mb-lg-0">
+              <li className="nav-item">
+                <Link className="nav-link active" to="/signup">
+                  Signup
                 </Link>
               </li>
-              <li class="nav-item">
-                <Link class="nav-link active" to='/about'>
+              <li className="nav-item">
+                <Link className="nav-link active" to="/about">
                   About
                 </Link>
               </li>
-              <li class="nav-item">
-                <Link class="nav-link active" to='/products'>
+              <li className="nav-item">
+                <Link className="nav-link active" to="/products">
                   Product
                 </Link>
               </li>
-              <li class="nav-item">
-                <Link class="nav-link active" to='/pricing'>
+              <li className="nav-item">
+                <Link className="nav-link active" to="/pricing">
                   Pricing
                 </Link>
               </li>
-              <li class="nav-item">
-                <Link class="nav-link active" to='/support'>
+              <li className="nav-item">
+                <Link className="nav-link active" to="/support">
                   Support
                 </Link>
+              </li>
+
+              {/* ✅ Dashboard link with login check */}
+              <li className="nav-item">
+                <a
+                  href="#"
+                  onClick={handleDashboardClick}
+                  className="nav-link active"
+                >
+                  Dashboard
+                </a>
               </li>
             </ul>
           </form>

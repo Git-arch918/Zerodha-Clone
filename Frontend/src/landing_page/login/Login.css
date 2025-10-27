@@ -1,0 +1,103 @@
+/* Scoped only to the login page */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  /* background: #f5f7fa; */
+  margin: 0;
+  padding: 0;
+}
+
+/* Form container */
+.login-page .form_container {
+  background: #ffffff;
+  padding: 2rem 2.5rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  width: 360px;
+  text-align: center;
+  transition: transform 0.2s ease-in-out;
+}
+
+.login-page .form_container:hover {
+  transform: translateY(-3px);
+}
+
+/* Heading */
+.login-page .form_container h2 {
+  margin-bottom: 1.5rem;
+  color: #333;
+  font-weight: 600;
+}
+
+/* Labels */
+.login-page .form_container label {
+  display: block;
+  text-align: left;
+  color: #555;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+}
+
+/* Inputs */
+.login-page .form_container input {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  transition: 0.3s;
+}
+
+.login-page .form_container input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+  outline: none;
+}
+
+/* Button */
+.login-page .form_container button {
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.login-page .form_container button:hover {
+  background: #0056b3;
+}
+
+/* Bottom text */
+.login-page .form_container span {
+  display: block;
+  margin-top: 1rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.login-page .form_container span a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-page .form_container span a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .login-page .form_container {
+    width: 90%;
+    padding: 1.8rem;
+  }
+}
